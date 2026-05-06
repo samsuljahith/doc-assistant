@@ -147,4 +147,7 @@ class EmbeddingManager:
             Integer embedding dimension (e.g. 384 for all-MiniLM-L6-v2).
         """
         self._load_model()
-        return self._model.get_sentence_embedding_dimension()  # type: ignore[union-attr]
+        # get_sentence_embedding_dimension was renamed in sentence-transformers 3+
+        getter = getattr(self._model, "get_embedding_dimension", None) or \
+                 getattr(self._model, "get_sentence_embedding_dimension")
+        return getter()  # type: ignore[union-attr]

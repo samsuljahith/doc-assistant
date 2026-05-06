@@ -101,12 +101,14 @@ A factory class that returns a `BaseChatModel`-compatible instance for Ollama, O
 
 ## Setup & Usage
 
+> **Quick summary:** install deps → start Ollama → ingest docs → chat.
+
 ### 1. Clone and install
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/samsuljahith/doc-assistant.git
 cd doc-assistant
-python3 -m venv .venv && source .venv/bin/activate
+python3 -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
@@ -114,70 +116,83 @@ pip install -r requirements.txt
 
 ```bash
 cp .env.example .env
-# Edit .env — set your preferred provider and any required API keys
 ```
 
-### 3. Start Ollama (local provider)
+Open `.env` and leave the defaults as-is if you are using Ollama locally. No API keys needed for the local setup.
+
+### 3. Start Ollama (local, free, no API key)
+
+[Download Ollama](https://ollama.com) if you haven't already, then:
 
 ```bash
-# Install from https://ollama.com if needed
-ollama pull mistral
-ollama serve        # runs on http://localhost:11434
+ollama pull mistral   # downloads the model (~4 GB, one time only)
+ollama serve          # starts the local server — keep this terminal open
 ```
 
-Skip this step if using `DEFAULT_PROVIDER=openai` or `DEFAULT_PROVIDER=anthropic`.
+> If you see `address already in use`, Ollama is already running — that's fine, move on.
 
-### 4. Ingest documents
+Skip this step if you set `DEFAULT_PROVIDER=openai` or `DEFAULT_PROVIDER=anthropic` in `.env`.
+
+### 4. Ingest your documents
 
 ```bash
-# Ingest the sample documents included in docs/
+# Ingest all three sample documents at once
 python ingest.py --docs ./docs
 
-# Ingest a single file
+# Or ingest a single file
 python ingest.py --docs ./docs/sample_ai_research.txt
 
-# Wipe the vector store and re-ingest from scratch
+# Start fresh (clears the database and re-ingests)
 python ingest.py --docs ./docs --reset
 ```
+
+You only need to do this once. The database is saved to `chroma_db/` and persists between sessions.
 
 Expected output:
 
 ```
 ────────────── Step 1 of 3 — Document Processing ──────────────
   Found 3 file(s) to process.
-  Processing sample_ai_research.txt… ✓ 47 chunks
-  Processing sample_company_policy.txt… ✓ 24 chunks
-  Processing sample_technical_guide.txt… ✓ 31 chunks
+  Processing sample_ai_research.txt… ✓ 104 chunks
+  Processing sample_company_policy.txt… ✓  48 chunks
+  Processing sample_technical_guide.txt… ✓  66 chunks
 
 ────────────── Step 2 of 3 — Embedding ────────────────────────
-  Embedding 102 chunks with all-MiniLM-L6-v2…
+  Embedding 218 chunks with all-MiniLM-L6-v2…
 
 ────────────── Step 3 of 3 — Storing in ChromaDB ───────────────
 
 ╭────────── Document Ingestion Complete ───────────╮
 │  Files processed:   3                            │
-│  Total chunks:      102                          │
-│  Chunks in store:   102                          │
+│  Total chunks:      218                          │
+│  Chunks in store:   218                          │
 │  Unique sources:    3                            │
-│  Time taken:        8.4s                         │
+│  Time taken:        14.2s                        │
 ╰──────────────────────────────────────────────────╯
 ```
 
-### 5. Run queries
+### 5. Start chatting
 
-`main.py` is built in Phase 5. Until then, use the graph directly from a Python shell:
+```bash
+python main.py
+```
 
-```python
-from dotenv import load_dotenv
-load_dotenv()
+That's it. The program will start an interactive prompt where you type questions and get cited answers.
 
-from backend.graph import build_graph_from_env
+```
+Question: What is the transformer architecture?
+Question: What is Meridian's remote work policy on equipment?
+Question: What are Python testing best practices?
+Question: What is quantum computing?   ← triggers fallback (not in docs)
+Question: quit                         ← exit
+```
 
-graph = build_graph_from_env()
-result = graph.invoke({"question": "What is RLHF and why does it matter?"})
+**Switch LLM provider:**
 
-print(result["generation"])
-print(result["citations"])
+```bash
+python main.py --provider ollama    --model mistral     # default (local, free)
+python main.py --provider openai    --model gpt-4o      # needs OPENAI_API_KEY in .env
+python main.py --provider anthropic --model claude-opus-4-7-20251101  # needs ANTHROPIC_API_KEY in .env
 ```
 
 ---
