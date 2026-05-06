@@ -1,0 +1,96 @@
+Meridian Technologies — Remote Work Policy
+Version 3.1 | Effective Date: January 1, 2025
+People Operations Department
+
+---
+
+1. Purpose and Scope
+
+This policy governs remote work arrangements for all full-time and part-time employees of Meridian Technologies Inc. It applies to both fully remote roles and hybrid arrangements where employees split time between a home office and a Meridian facility. Contractors and vendors are subject to the terms of their individual agreements, not this policy.
+
+The goal of this policy is to provide a consistent, equitable framework for remote work that supports employee wellbeing, protects company data, and maintains the collaboration standards our teams depend on.
+
+---
+
+2. Eligibility
+
+2.1 Role-Based Eligibility
+
+Remote work is available for roles where the primary work product is digital and does not require physical presence to complete. Eligible roles include, but are not limited to: software engineering, product management, design, data science, marketing, finance, and customer success. Roles that require regular access to on-site laboratory equipment, manufacturing facilities, or in-person client services are not eligible for fully remote arrangements without explicit VP-level approval.
+
+2.2 Performance-Based Eligibility
+
+Employees must have completed their 90-day onboarding period before applying for a fully remote arrangement. Employees currently on a Performance Improvement Plan (PIP) are not eligible for remote work upgrades until the PIP has been successfully closed for a minimum of 60 days.
+
+2.3 Geographic Restrictions
+
+Meridian Technologies is currently authorised to employ remote workers in the following US states: California, New York, Texas, Washington, Colorado, Illinois, Massachusetts, Georgia, and Florida. Remote work from international locations requires approval from both the employee's VP and the General Counsel's office due to tax and employment law considerations. Requests should be submitted at least 60 days in advance.
+
+---
+
+3. Equipment and Home Office Standards
+
+3.1 Company-Provided Equipment
+
+Meridian provides each remote employee with a standard equipment package:
+- 14" or 16" MacBook Pro (depending on role)
+- External display (27", 4K)
+- USB-C hub, keyboard, and mouse
+- Webcam (if not using built-in)
+- Noise-cancelling headset
+
+Employees are responsible for maintaining company equipment in good working order and must report damage within 48 hours via the IT Help Desk portal. Lost or stolen equipment must be reported immediately to both IT Security and the employee's manager.
+
+3.2 Home Office Requirements
+
+Employees are expected to work from a dedicated space that is free from excessive background noise during scheduled meetings. A reliable internet connection with a minimum of 25 Mbps download speed is required. Meridian offers a one-time home office stipend of $750 for new remote employees and an annual equipment refresh allowance of $300 for qualifying expenses including monitors, ergonomic peripherals, and desk accessories. Receipts must be submitted through Expensify within 30 days of purchase.
+
+3.3 Internet and Security
+
+Employees must not conduct company business over unsecured public Wi-Fi without an active VPN connection. Meridian's endpoint management software (Jamf) must remain installed and active on all company devices. Personal devices may only be used to access company systems via the approved BYOD profile administered by IT.
+
+---
+
+4. Communication and Availability Expectations
+
+4.1 Core Hours
+
+All remote employees are expected to be available and responsive during core hours: 10:00 AM – 3:00 PM in their local time zone, Monday through Friday, excluding company holidays. Outside of core hours, employees are encouraged to set boundaries and disconnect. Managers should not expect immediate responses to non-urgent messages outside these windows.
+
+4.2 Calendar Hygiene
+
+Remote employees must keep their Google Calendar up to date, including marking focus time, travel, and personal appointments that affect availability. A response to Slack direct messages during core hours should be provided within 2 hours. Teams may establish tighter SLAs for specific channels (e.g., an on-call rotation channel) through mutual agreement documented in the team handbook.
+
+4.3 Video in Meetings
+
+Cameras are expected to be on for 1:1 meetings, team standups, and any meeting of five or fewer participants, absent extenuating circumstances. Large all-hands and town halls do not require cameras on. Employees who need a recurring camera-off exception (medical, caregiving) should discuss this with their manager privately.
+
+---
+
+5. Performance and Accountability
+
+5.1 Outcomes Over Activity
+
+Meridian's remote work philosophy is outcomes-based. Managers evaluate performance on the quality and timeliness of work product, not on hours logged or response times outside core hours. Productivity monitoring software (keyloggers, screenshot tools) is not used and is prohibited by this policy.
+
+5.2 Performance Reviews
+
+Remote employees participate in the same semi-annual performance review cycle as in-office employees. Review criteria are identical. Managers are required to conduct at least one in-person or video-based career development conversation per quarter, separate from weekly 1:1s.
+
+5.3 In-Person Requirements
+
+Fully remote employees are expected to travel to a Meridian office or company event a minimum of four times per year. Reasonable travel costs are covered under the standard travel expense policy. Teams may establish additional in-person cadences (e.g., quarterly team offsites) at the discretion of the team lead, subject to budget approval.
+
+---
+
+6. Policy Violations
+
+Violations of this policy — including sharing company data over unapproved channels, failure to maintain required software, or working from an unauthorised location — are subject to disciplinary action up to and including termination. Employees are encouraged to raise questions or edge cases with their People Operations partner before acting, rather than after.
+
+---
+
+7. Policy Review
+
+This policy is reviewed annually by People Operations in partnership with IT Security and Legal. Employees will be notified of material changes with a minimum of 30 days notice. The current version of this policy is always available on the Meridian intranet under Policies & Procedures > Remote Work.
+
+Questions? Contact people-ops@meridiantech.example.com or open a ticket in the HR Help portal.

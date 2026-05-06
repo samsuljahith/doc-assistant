@@ -1,0 +1,12 @@
+pymupdf
+chromadb
+sentence-transformers
+langchain
+langchain-core
+langgraph
+langchain-openai
+langchain-community
+langchain-ollama
+python-dotenv
+openai
+rich

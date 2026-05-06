@@ -1,0 +1,89 @@
+Recent Advances in Large Language Models: Architecture, Training, and Alignment
+
+Abstract
+
+The past five years have seen transformational progress in natural language processing, driven primarily by the scaling of transformer-based language models. This paper reviews the core architectural innovations underpinning modern large language models (LLMs), the empirical scaling laws that predict their behavior, and the alignment techniques — particularly reinforcement learning from human feedback (RLHF) — that have made them safe and useful at scale.
+
+---
+
+1. The Transformer Architecture
+
+The transformer, introduced by Vaswani et al. in 2017, replaced recurrent neural networks as the dominant sequence modelling architecture. Its central innovation is the self-attention mechanism, which allows every token in a sequence to directly attend to every other token regardless of their distance. This eliminates the vanishing gradient problem that plagued RNNs over long sequences and enables parallelisation during training.
+
+1.1 Self-Attention
+
+Given an input sequence of tokens represented as a matrix X, the attention mechanism projects each token into three learned representations: a query (Q), a key (K), and a value (V). The attention score between two tokens is computed as the dot product of their query and key vectors, scaled by the square root of the key dimension to prevent gradient saturation, then passed through a softmax to produce a probability distribution:
+
+    Attention(Q, K, V) = softmax(QK^T / sqrt(d_k)) * V
+
+This operation is performed in parallel across all token pairs, producing a weighted sum of value vectors where the weights reflect semantic relevance. Multi-head attention runs h independent attention heads in parallel, each learning different relational patterns (syntactic, semantic, positional), and concatenates their outputs before a final linear projection.
+
+1.2 Positional Encoding
+
+Because self-attention is permutation-invariant — it treats the sequence as a set, not an ordered list — transformers inject positional information explicitly. Early models used fixed sinusoidal encodings. More recent architectures, including LLaMA and GPT-4, use Rotary Position Embeddings (RoPE), which encode relative rather than absolute positions, improving generalisation to sequences longer than those seen during training.
+
+1.3 Feed-Forward Layers and Normalisation
+
+Each transformer block follows attention with a position-wise feed-forward network (FFN), typically with a hidden dimension four times the model dimension. Layer normalisation is applied before each sub-layer (pre-norm), which stabilises training at large scales. SwiGLU and GELU activations have largely replaced ReLU in modern architectures for improved gradient flow and empirical performance.
+
+---
+
+2. Scaling Laws
+
+Hoffmann et al. (2022) and Kaplan et al. (2020) established that LLM performance on language modelling tasks follows predictable power laws with respect to model size (parameters), dataset size (tokens), and compute budget. Kaplan et al. found that model size dominates: given a fixed compute budget, it is more efficient to train a larger model on fewer tokens than a smaller model to convergence.
+
+The Chinchilla scaling laws refined this conclusion. Hoffmann et al. demonstrated that the GPT-3 era models were significantly undertrained relative to their size, and that the optimal compute allocation follows a 1:1 ratio between model parameters and training tokens (i.e., a 70B parameter model should see roughly 70B training tokens for compute-optimal training). This insight drove the design of models like LLaMA-2, Mistral, and Gemma, which are smaller than GPT-4 but trained on far more tokens.
+
+2.1 Emergent Capabilities
+
+One of the most debated phenomena in LLM research is emergence: the sudden appearance of qualitatively new capabilities at specific scale thresholds. Tasks like multi-step arithmetic, chain-of-thought reasoning, and in-context learning with many examples appear absent in smaller models and then manifest abruptly as scale increases. Whether emergence is a genuine phase transition or an artefact of evaluation metrics remains an open research question.
+
+2.2 Context Length Scaling
+
+Early transformers were limited to context windows of 512–2048 tokens due to the quadratic memory cost of full self-attention. Techniques such as Flash Attention (Dao et al., 2022) reduce the memory footprint of attention from O(n²) to O(n) by reordering computations and tiling operations to fit in GPU SRAM. Combined with RoPE extrapolation and YaRN fine-tuning, modern models support context windows of 128K–1M tokens, enabling direct retrieval over entire codebases or books.
+
+---
+
+3. Pre-training and Fine-tuning
+
+LLMs are trained in two stages. In pre-training, the model is optimised via next-token prediction (causal language modelling) on a large, diverse corpus — typically a filtered subset of Common Crawl, books, code, and curated web pages. This instils broad world knowledge, grammatical competence, and pattern recognition across domains.
+
+Fine-tuning adapts the pre-trained model to specific tasks or behavioural constraints. Supervised fine-tuning (SFT) on high-quality instruction-response pairs teaches the model to follow instructions rather than merely continuing text. Parameter-efficient fine-tuning methods such as LoRA (Low-Rank Adaptation) reduce the number of trainable parameters by 99%+ by injecting small low-rank matrices into attention layers, making fine-tuning feasible on consumer hardware.
+
+---
+
+4. Reinforcement Learning from Human Feedback
+
+RLHF, popularised by InstructGPT (Ouyang et al., 2022) and central to ChatGPT, addresses a fundamental limitation of SFT: human-written demonstration data cannot cover the full distribution of queries a deployed model will encounter. RLHF optimises the model against a learned proxy of human preferences rather than a fixed dataset.
+
+4.1 Reward Model Training
+
+Human annotators rank pairs of model responses for a given prompt. These preferences are used to train a reward model (RM) — typically a transformer of similar architecture to the policy — that outputs a scalar score predicting human preference. The RM is trained to assign higher scores to preferred responses via a contrastive loss.
+
+4.2 Proximal Policy Optimisation
+
+The language model policy is then fine-tuned using PPO, a stable on-policy RL algorithm, to maximise the reward model's score while penalising large deviations from the SFT baseline via a KL divergence penalty. The KL constraint prevents the policy from exploiting spurious patterns in the reward model — a failure mode called reward hacking.
+
+4.3 Constitutional AI and RLAIF
+
+Anthropic's Constitutional AI (CAI) and Google's RLAIF extend RLHF by using an AI model rather than human annotators to generate preference labels, dramatically reducing the cost of alignment data. The AI is guided by a written "constitution" — a set of principles that govern response quality — rather than raw human intuition. This approach scales better and produces more consistent preference signals.
+
+---
+
+5. Retrieval-Augmented Generation
+
+Even large models trained on hundreds of billions of tokens have knowledge cutoffs and finite recall over their parametric memory. Retrieval-Augmented Generation (RAG) addresses this by coupling the model to an external knowledge base at inference time. The architecture consists of a retriever, which returns relevant document chunks for a query, and a generator, which conditions its response on those chunks.
+
+Dense passage retrieval (DPR) encodes both queries and documents into a shared embedding space using bi-encoder models trained on question-answer pairs. At query time, approximate nearest-neighbour search over a pre-built vector index returns the top-k most relevant passages in sub-millisecond latency. The generator is then prompted with both the question and retrieved passages, producing a grounded answer with reduced hallucination.
+
+Corrective RAG (Yan et al., 2023) extends the basic architecture by adding a relevance grader between retrieval and generation. Retrieved passages are individually scored for relevance, and irrelevant passages are filtered before generation. If too few relevant passages survive filtering, the pipeline can trigger a second retrieval round with a reformulated query. This feedback loop substantially improves answer faithfulness on multi-hop and adversarial queries.
+
+---
+
+6. Open Questions and Future Directions
+
+Several fundamental challenges remain unresolved. Factual hallucination — the generation of plausible but false statements — persists even in the best-aligned models and is not fully addressed by RLHF or RAG. Long-context faithfulness degrades non-linearly: models tend to disproportionately attend to the beginning and end of long contexts, ignoring relevant information in the middle (the "lost in the middle" phenomenon, Liu et al., 2023).
+
+Efficiency remains a central concern. Mixture-of-Experts (MoE) architectures, as used in GPT-4 and Mixtral, reduce inference cost by activating only a subset of parameters per token, but introduce training instabilities. Speculative decoding and continuous batching improve throughput for deployed models but add operational complexity.
+
+The alignment problem — ensuring that increasingly capable models robustly pursue intended goals — is an active area of research with no settled solution. As models approach human-level performance on benchmarks spanning reasoning, mathematics, and coding, the gap between benchmark performance and real-world reliability remains a critical open problem for the field.
